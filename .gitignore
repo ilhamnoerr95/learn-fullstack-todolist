@@ -1,0 +1,85 @@
+# Monorepo: be (NestJS + Prisma) + fe (Next.js)
+# Patterns without a leading slash apply to be/ and fe/ alike.
+
+# dependencies
+.windsurf
+.zed
+.claude
+.agents
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# build output
+dist/
+build/
+out/
+.next/
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# be: generated Prisma client
+generated/
+
+# testing
+coverage/
+.nyc_output/
+
+# logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# env files (keep templates committed)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# secrets
+*.pem
+
+# temp
+.temp/
+.tmp/
+
+# OS
+.DS_Store
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# AI agent tooling
+.agents/
+.claude/
+.windsurf/
+.zed/
