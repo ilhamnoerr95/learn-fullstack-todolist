@@ -2,20 +2,27 @@ import {
   ConflictException,
   Injectable,
   NotFoundException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { PrismaService } from 'src/infrastructure/prisma/prisma.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { User } from 'generated/prisma/client';
-import argon2 from 'argon2';
+import * as argon2 from 'argon2';
+import { LoginUserDto } from './dto/login.dto';
+import { JwtService } from '@nestjs/jwt';
 
 export type CreateUserResponse = Pick<User, 'username' | 'email' | 'createdAt'>;
 export type GetUserResponse = Pick<
   User,
   'id' | 'username' | 'email' | 'createdAt'
 >;
+
 @Injectable()
 export class UsersService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly jwtService: JwtService,
+  ) {}
 
   async createUser(body: CreateUserDto): Promise<CreateUserResponse> {
     const { username, email, password } = body;
@@ -86,5 +93,36 @@ export class UsersService {
     }
 
     return user;
+  }
+
+  async login(body: LoginUserDto): Promise<{ accessToken: string }> {
+    const { identifier, password } = body;
+    const user = await this.prisma.user.findFirst({
+      where: {
+        OR: [{ username: identifier }, { email: identifier }],
+      },
+      select: {
+        id: true,
+        username: true,
+        email: true,
+        createdAt: true,
+        password: true,
+      },
+    });
+
+    if (!user || !(await argon2.verify(user.password, password))) {
+      throw new UnauthorizedException('User & password salah');
+    }
+    const payload = {
+      id: user.id,
+      username: user.username,
+      email: user.email,
+    };
+
+    const accessToken = await this.jwtService.signAsync(payload);
+
+    return {
+      accessToken,
+    };
   }
 }

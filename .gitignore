@@ -2,10 +2,6 @@
 # Patterns without a leading slash apply to be/ and fe/ alike.
 
 # dependencies
-.windsurf
-.zed
-.claude
-.agents
 node_modules/
 .pnp
 .pnp.*
