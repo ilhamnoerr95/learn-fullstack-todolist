@@ -8,6 +8,9 @@ import { UsersModule } from './modules/users/users.module';
 import { TodoModule } from './modules/todo/todo.module';
 import { AppConfigModule } from './shared/config/app-config.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { APP_GUARD } from '@nestjs/core';
+import { ClientHeaderGuard } from './shared/auth/guard/client-header.guard';
+import { RegisterModule } from './modules/register/register.module';
 
 @Module({
   imports: [
@@ -18,8 +21,15 @@ import { AuthModule } from './modules/auth/auth.module';
     TodoModule,
     AppConfigModule,
     AuthModule,
+    RegisterModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: ClientHeaderGuard,
+    },
+  ],
 })
 export class AppModule {}
